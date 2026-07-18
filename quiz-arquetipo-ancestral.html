@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Arquétipo Ancestral | Sol Oracular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --amethyst: #2a1a4a;
+            --gold: #D4AF37;
+            --verde: #1B7F2A;
+            --indigo: #4B0082;
+            --light: #f8f7f6;
+            --dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Georgia', 'EB Garamond', serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: linear-gradient(135deg, var(--amethyst) 0%, var(--indigo) 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .landing-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(42, 26, 74, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .landing-section h2 {
+            color: var(--amethyst);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .landing-section p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .benefit-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .benefit {
+            padding: 15px;
+            background: #f8f7f6;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+        }
+
+        .benefit strong {
+            color: var(--amethyst);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(42, 26, 74, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--amethyst);
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Arial', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .quiz-section {
+            display: none;
+        }
+
+        .quiz-section.active {
+            display: block;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            height: 6px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--amethyst), var(--gold));
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .question-number {
+            color: var(--gold);
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: var(--amethyst);
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 18px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 1.05em;
+        }
+
+        .option:hover {
+            border-color: var(--gold);
+            background: #f8f7f6;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--amethyst);
+            background: var(--amethyst);
+            color: white;
+        }
+
+        .resultado-section {
+            display: none;
+            background: linear-gradient(135deg, var(--amethyst) 0%, var(--indigo) 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .resultado-section.active {
+            display: block;
+        }
+
+        .resultado-titulo {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .arquetipo-nome {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            color: var(--gold);
+        }
+
+        .arquetipo-descricao {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            font-weight: normal;
+            opacity: 0.95;
+        }
+
+        .arquetipo-detalhes {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .detalhe-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .detalhe-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detalhe-titulo {
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .detalhe-texto {
+            font-size: 1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--amethyst);
+            color: white;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary:hover {
+            background: var(--indigo);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(42, 26, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--gold);
+            color: var(--amethyst);
+        }
+
+        .btn-secondary:hover {
+            background: #e5c158;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--gold), #e5c158);
+            color: var(--amethyst);
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-group button {
+            width: 100%;
+        }
+
+        .email-confirmation {
+            background: #e8f5e9;
+            border: 2px solid var(--verde);
+            color: var(--verde);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .email-confirmation strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .arquetipo-nome {
+                font-size: 2em;
+            }
+
+            .benefit-list {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DESCOBRIR SEU ARQUÉTIPO</h1>
+            <p>Qual dos 8 caminhos do Ouro guia suas decisões?</p>
+        </header>
+
+        <div id="landing" class="landing-section">
+            <h2>Qual é seu Arquétipo Ancestral?</h2>
+            <p>8 caminhos sábios que guiam suas decisões desde antes de você nascer.</p>
+            <p>Descubra qual é o seu em 2 minutos e receba uma estratégia PRONTA.</p>
+
+            <div class="benefit-list">
+                <div class="benefit">
+                    <strong>Entenda seu padrão</strong>
+                    Veja claramente por que toma certas decisões
+                </div>
+                <div class="benefit">
+                    <strong>Estratégia pronta</strong>
+                    Receba ações específicas para seu arquétipo
+                </div>
+                <div class="benefit">
+                    <strong>Descondicionamento</strong>
+                    Saiba como sair do padrão automático
+                </div>
+                <div class="benefit">
+                    <strong>Próximo passo</strong>
+                    Acesso a programa de transformação
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToForm()">Começar Quiz Agora</button>
+        </div>
+
+        <div id="form" class="form-section" style="display: none;">
+            <h2 style="text-align: center; color: var(--amethyst); margin-bottom: 30px;">Antes de começar...</h2>
+
+            <form id="quizForm" onsubmit="startQuiz(event)">
+                <div class="form-group">
+                    <label for="nome">Como você se chama? *</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Qual é seu email? *</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                </div>
+
+                <p style="text-align: center; color: #999; font-size: 0.9em; margin-top: 20px;">
+                    Seus dados são seguros. Você receberá seu resultado + próximos passos.
+                </p>
+
+                <button type="submit" class="btn-primary" style="margin-top: 30px;">Começar Quiz →</button>
+            </form>
+        </div>
+
+        <div id="quiz" class="quiz-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="questionContainer" style="background: white; padding: 40px; border-radius: 20px; margin-bottom: 30px;"></div>
+
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="prevQuestion()" id="prevBtn" style="display: none;">← Anterior</button>
+                <button class="btn-next" onclick="nextQuestion()" id="nextBtn">Próxima →</button>
+            </div>
+        </div>
+
+        <div id="resultado" class="resultado-section">
+            <div class="resultado-titulo">Seu Arquétipo Ancestral é:</div>
+            <div class="arquetipo-nome" id="arquetipo"></div>
+            <div class="arquetipo-descricao" id="descricao"></div>
+
+            <div class="email-confirmation" id="emailConfirm"></div>
+
+            <div class="arquetipo-detalhes">
+                <div class="detalhe-item">
+                    <div class="detalhe-titulo">Sua Força</div>
+                    <div class="detalhe-texto" id="forca"></div>
+                </div>
+                <div class="detalhe-item">
+                    <div class="detalhe-titulo">Sua Sombra</div>
+                    <div class="detalhe-texto" id="sombra"></div>
+                </div>
+                <div class="detalhe-item">
+                    <div class="detalhe-titulo">Como você toma decisões</div>
+                    <div class="detalhe-texto" id="decisao"></div>
+                </div>
+            </div>
+
+            <div style="background: rgba(212, 175, 55, 0.2); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                <p style="font-size: 1.1em; margin-bottom: 15px;">
+                    Agora que você conhece seu padrão ancestral, o próximo passo é:
+                </p>
+                <p style="font-weight: bold; color: var(--gold); font-size: 1.2em;">
+                    Entender COMO SAIR dele (sem culpa, sem drama)
+                </p>
+            </div>
+
+            <button class="btn-secondary" onclick="goToPepita()" style="width: 100%; padding: 18px;">
+                Quero meu Diagnóstico (Pepita Oracular) →
+            </button>
+
+            <button class="btn-secondary" onclick="sendEmail()" style="width: 100%; padding: 18px; margin-top: 15px; background: var(--verde); color: white;">
+                Enviar resultado para meu email
+            </button>
+
+            <p style="text-align: center; margin-top: 30px; opacity: 0.8; font-size: 0.95em;">
+                Próximos passos estarão em seu email + acesso ao programa
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+            "perguntas": [
+                {"numero": 1, "pergunta": "Quando enfrenta uma decisão importante, você tende a:", "respostas": [{"texto": "Ver de cima, compreender o quadro geral", "arquetipo": "Condor"}, {"texto": "Agir rápido, confiar no instinto", "arquetipo": "Puma"}, {"texto": "Refletir profundamente, observar tudo", "arquetipo": "Lago"}, {"texto": "Considerar o impacto nos outros", "arquetipo": "Pachamama"}]},
+                {"numero": 2, "pergunta": "Em relação ao seu poder pessoal, você se vê como:", "respostas": [{"texto": "Alguém que brilha e inspira", "arquetipo": "Sol"}, {"texto": "Alguém que sente tudo profundamente", "arquetipo": "Lua"}, {"texto": "Alguém firme e confiável", "arquetipo": "Montanha"}, {"texto": "Alguém que se transforma", "arquetipo": "Serpente"}]},
+                {"numero": 3, "pergunta": "Seu maior medo é:", "respostas": [{"texto": "Ficar invisível ou irrelevante", "arquetipo": "Sol"}, {"texto": "Perder o controle", "arquetipo": "Puma"}, {"texto": "Ser rejeitada ou abandonada", "arquetipo": "Lua"}, {"texto": "Não ser o suficiente", "arquetipo": "Pachamama"}]},
+                {"numero": 4, "pergunta": "Quando alguém vem pedir sua opinião, você:", "respostas": [{"texto": "Analisa tudo e oferece visão estratégica", "arquetipo": "Condor"}, {"texto": "Age com sabedoria intuitiva", "arquetipo": "Serpente"}, {"texto": "Ouve com profundidade", "arquetipo": "Lago"}, {"texto": "Oferece acolhimento e cuidado", "arquetipo": "Pachamama"}]},
+                {"numero": 5, "pergunta": "Em situação de conflito, você:", "respostas": [{"texto": "Entra com velocidade e resolve", "arquetipo": "Puma"}, {"texto": "Retrai e reflete", "arquetipo": "Lago"}, {"texto": "Transforma a energia do conflito", "arquetipo": "Serpente"}, {"texto": "Busca manter a harmonia", "arquetipo": "Pachamama"}]},
+                {"numero": 6, "pergunta": "O que mais motiva você na vida:", "respostas": [{"texto": "Criar, expandir e expressar-se", "arquetipo": "Sol"}, {"texto": "Estar conectada com ciclos e intuição", "arquetipo": "Lua"}, {"texto": "Estar firme em seus princípios", "arquetipo": "Montanha"}, {"texto": "Nutrir e cuidar", "arquetipo": "Pachamama"}]},
+                {"numero": 7, "pergunta": "Quando algo dá errado, você acredita que:", "respostas": [{"texto": "É oportunidade de ver de novo", "arquetipo": "Condor"}, {"texto": "É chance de se transformar", "arquetipo": "Serpente"}, {"texto": "É prova de que precisa de mais força", "arquetipo": "Montanha"}, {"texto": "Significa que não foi perfeita o suficiente", "arquetipo": "Pachamama"}]},
+                {"numero": 8, "pergunta": "O que você mais valoriza em si mesma:", "respostas": [{"texto": "Minha capacidade estratégica", "arquetipo": "Condor"}, {"texto": "Minha capacidade de me regenerar", "arquetipo": "Serpente"}, {"texto": "Minha consistência e solidez", "arquetipo": "Montanha"}, {"texto": "Minha capacidade de amar e cuidar", "arquetipo": "Pachamama"}]}
+            ],
+            "arquetipos": {
+                "Condor": {"descricao": "O Estrategista Visionário", "frase": "Você voa alto, vê tudo, decide com estratégia", "forca": "Visão clara, capacidade de análise, liderança estratégica. Você consegue ver padrões que outros não veem.", "sombra": "Risco: isolamento, frieza, desconexão. Às vezes fica tão focada na estratégia que perde a humanidade.", "decisao": "Você toma decisões baseada em visão de longo prazo e conexão com padrões maiores."},
+                "Puma": {"descricao": "A Ágil e Destemida", "frase": "Você é rápida, ousada, age com velocidade", "forca": "Agilidade, coragem, capacidade de ação. Você consegue se mover rápido.", "sombra": "Risco: atropela pessoas, age sem reflexão. Às vezes sai machucando quem está ao redor.", "decisao": "Você toma decisões rápidas e confia no instinto (mas às vezes sem processar emoções)."},
+                "Serpente": {"descricao": "A Sábia Transformadora", "frase": "Você é sábia, intuitiva, transforma energia", "forca": "Intuição profunda, capacidade de transformação. Você consegue ler energia.", "sombra": "Risco: manipulação, falta de transparência. Às vezes usa sua sabedoria para dominar.", "decisao": "Você toma decisões transformando a energia do problema."},
+                "Pachamama": {"descricao": "A Nutridora Cuidadora", "frase": "Você cuida, alimenta, nutre a todos", "forca": "Empatia profunda, capacidade de cuidar, abundância. Você consegue nutrir sem esperar retorno.", "sombra": "Risco: se perde no cuidado dos outros. Sacrifício próprio em nome da compaixão.", "decisao": "Você toma decisões pensando no bem-estar coletivo (às vezes em detrimento de si)."},
+                "Sol": {"descricao": "A Criadora que Brilha", "frase": "Você brilha, inspira, cria com autenticidade", "forca": "Criatividade, autenticidade, capacidade de inspirar. Você consegue expressar sua verdade.", "sombra": "Risco: quer sempre estar no centro. Às vezes ofusca a luz dos outros.", "decisao": "Você toma decisões baseada em expressão autêntica e busca de reconhecimento."},
+                "Lua": {"descricao": "A Emocional e Intuitiva", "frase": "Você é fluida, emocional, conectada com ciclos", "forca": "Emocionalidade, intuição, flexibilidade. Você consegue fluir e se adaptar.", "sombra": "Risco: vive nas emoções, falta de ação. Às vezes fica envolvida demais.", "decisao": "Você toma decisões guiada pelas emoções (por isso às vezes muda de ideia)."},
+                "Lago": {"descricao": "A Profunda Reflexiva", "frase": "Você é profunda, ouve, reflete", "forca": "Profundidade, capacidade de escuta, sabedoria silenciosa. Você consegue estar presente.", "sombra": "Risco: paralisia pela reflexão, isolamento. Às vezes demora demais.", "decisao": "Você toma decisões depois de reflexão profunda (às vezes demora e deixa oportunidade passar)."},
+                "Montanha": {"descricao": "A Firme Imóvel", "frase": "Você é sólida, segue princípios, é confiável", "forca": "Firmeza, confiabilidade, força interior, clareza de valores. Você consegue manter princípios.", "sombra": "Risco: rigidez, dificuldade de adaptação. Às vezes não consegue se flexibilizar.", "decisao": "Você toma decisões baseada em princípios firmes e valores não negociáveis."}
+            }
+        };
+
+        let currentQuestion = 0;
+        let respostas = [];
+        let userName = '';
+        let userEmail = '';
+
+        function goToForm() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('form').style.display = 'block';
+        }
+
+        function startQuiz(event) {
+            event.preventDefault();
+            userName = document.getElementById('nome').value;
+            userEmail = document.getElementById('email').value;
+            document.getElementById('form').style.display = 'none';
+            document.getElementById('quiz').classList.add('active');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const pergunta = quizData.perguntas[currentQuestion];
+            const progressPercent = ((currentQuestion + 1) / quizData.perguntas.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+
+            let html = `<div class="question-number">Pergunta ${pergunta.numero} de ${quizData.perguntas.length}</div><div class="question-text">${pergunta.pergunta}</div><div class="options">`;
+
+            pergunta.respostas.forEach((resposta, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx}, '${resposta.arquetipo}'); return false;">${resposta.texto}</div>`;
+            });
+
+            html += '</div>';
+            document.getElementById('questionContainer').innerHTML = html;
+
+            if (currentQuestion > 0) {
+                document.getElementById('prevBtn').style.display = 'block';
+            } else {
+                document.getElementById('prevBtn').style.display = 'none';
+            }
+
+            if (currentQuestion === quizData.perguntas.length - 1) {
+                document.getElementById('nextBtn').textContent = 'Ver Resultado →';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Próxima →';
+            }
+        }
+
+        function selectOption(idx, arquetipo) {
+            respostas[currentQuestion] = arquetipo;
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === idx) opt.classList.add('selected');
+            });
+        }
+
+        function nextQuestion() {
+            if (respostas[currentQuestion] === undefined) {
+                alert('Por favor, selecione uma resposta');
+                return;
+            }
+
+            if (currentQuestion < quizData.perguntas.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResultado();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function showResultado() {
+            const contagem = {};
+            respostas.forEach(a => {
+                contagem[a] = (contagem[a] || 0) + 1;
+            });
+
+            const arquetipoVencedor = Object.keys(contagem).reduce((a, b) =>
+                contagem[a] > contagem[b] ? a : b
+            );
+
+            const arquetipo = quizData.arquetipos[arquetipoVencedor];
+
+            document.getElementById('quiz').classList.remove('active');
+            document.getElementById('resultado').classList.add('active');
+
+            document.getElementById('arquetipo').textContent = arquetipoVencedor;
+            document.getElementById('descricao').textContent = arquetipo.descricao;
+            document.getElementById('forca').textContent = arquetipo.forca;
+            document.getElementById('sombra').textContent = arquetipo.sombra;
+            document.getElementById('decisao').textContent = arquetipo.decisao;
+
+            document.getElementById('emailConfirm').innerHTML = `<strong>Resultado enviado!</strong> Cheque seu email <strong>${userEmail}</strong>. Estratégia personalizada para arquétipo <strong>${arquetipoVencedor}</strong> chegando em breve.`;
+        }
+
+        function goToPepita() {
+            window.location.href = 'https://joymorelli.com.br/pepita?arquetipo=' + document.getElementById('arquetipo').textContent + '&email=' + userEmail;
+        }
+
+        function sendEmail() {
+            alert('Email enviado para ' + userEmail + '!\n\nSua estratégia personalizada chegará em breve.');
+        }
+    </script>
+</body>
+</html>
